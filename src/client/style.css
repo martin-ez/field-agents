@@ -1,0 +1,57 @@
+:root { --ink: #1d1a2b; --paper: #fbf5ea; --accent: #ffcf4a; --alarm: #ff5a5f; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { font: 15px/1.4 system-ui, sans-serif; color: var(--ink); background: var(--ink); overflow: hidden; }
+#stage canvas { display: block; position: fixed; inset: 0; }
+button { font: inherit; font-weight: 600; color: var(--ink); background: var(--paper); border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--accent); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .55; cursor: default; }
+kbd { font: 600 11px ui-monospace, monospace; background: #0002; border-radius: 4px; padding: 1px 5px; margin-left: 4px; }
+
+#hud { position: fixed; top: 16px; left: 16px; right: 16px; display: flex; gap: 10px; flex-wrap: wrap; pointer-events: none; }
+.chip { background: var(--paper); border-radius: 12px; padding: 8px 14px; }
+.chip b { display: block; font-size: 18px; }
+.chip span { font-size: 13px; opacity: .75; }
+#alibi { margin-left: auto; text-align: right; }
+#alibi.low { background: var(--accent); }
+#alibi.gone { background: var(--alarm); color: #fff; }
+
+#ear { position: fixed; left: 16px; bottom: 16px; width: min(360px, calc(100vw - 32px)); display: grid; gap: 8px; }
+#log { list-style: none; padding: 0; display: grid; gap: 6px; }
+#log li { background: #fbf5eae6; border-radius: 10px; padding: 8px 12px; }
+#log li:not(:last-child) { opacity: .55; }
+#log time { font-size: 12px; opacity: .65; margin-right: 6px; }
+#listen.live { background: var(--accent); animation: pulse 1s infinite alternate; }
+@keyframes pulse { to { box-shadow: 0 0 0 7px #ffcf4a44; } }
+#signals { display: flex; gap: 6px; flex-wrap: wrap; }
+#signals button { padding: 6px 10px; font-size: 13px; }
+
+#card { position: fixed; right: 16px; bottom: 16px; width: min(300px, calc(100vw - 32px)); background: var(--paper); border-radius: 14px; padding: 14px 16px; }
+#card-name { font-weight: 700; font-size: 17px; }
+#card-look { padding-left: 18px; margin: 6px 0 12px; }
+.actions { display: flex; gap: 6px; }
+.actions button { background: #ece2d0; flex: 1; padding: 9px 6px; }
+.actions button.sure { background: var(--alarm); color: #fff; }
+#card-hint { font-size: 13px; opacity: .75; margin-top: 8px; min-height: 18px; }
+
+#board { position: fixed; left: 50%; top: 90px; translate: -50% 0; width: min(520px, calc(100vw - 32px)); background: #2f3b4a; color: #eaf3ff; border-radius: 14px; padding: 16px 20px; }
+#board h2 { font-size: 15px; margin-bottom: 8px; }
+#board pre { font: 14px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+#toast { position: fixed; left: 50%; top: 92px; translate: -50% 0; background: var(--ink); color: var(--paper); border: 1px solid #fff3; border-radius: 10px; padding: 9px 16px; opacity: 0; transition: opacity .25s; pointer-events: none; text-align: center; max-width: 90vw; }
+#toast.on { opacity: 1; }
+#toast.bad { background: var(--alarm); }
+
+#labels span { position: fixed; translate: -50% -100%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 7px; pointer-events: none; white-space: nowrap; }
+#labels span.burned { background: var(--alarm); }
+
+#screen { position: fixed; inset: 0; display: grid; place-items: center; background: #1d1a2bcc; overflow: auto; padding: 24px; }
+#screen > div { background: var(--paper); border-radius: 18px; padding: 28px 32px; width: min(600px, 100%); display: grid; gap: 14px; }
+#screen h1 { font-size: 30px; line-height: 1.1; }
+#screen h2 { font-size: 16px; }
+#screen textarea { width: 100%; font: 13px/1.5 ui-monospace, monospace; border: 1px solid #0003; border-radius: 10px; padding: 10px; resize: none; background: #fff; color: var(--ink); }
+#screen .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+#screen .go { background: var(--ink); color: var(--paper); }
+#screen .go:hover { background: #3b3554; }
+#screen ul { padding-left: 20px; display: grid; gap: 4px; }
+#screen .ok { color: #1c7a47; font-weight: 600; }

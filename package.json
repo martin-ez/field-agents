@@ -1,0 +1,24 @@
+{
+  "name": "field-agents",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "pnpm types && tsc -p tsconfig.json && tsc -p src/server/tsconfig.json",
+    "types": "cf workers types",
+    "deploy": "cf deploy"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@types/three": "^0.188.0",
+    "cf": "^1.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

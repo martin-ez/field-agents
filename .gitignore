@@ -1,0 +1,28 @@
+node_modules/
+*.log
+*.tsbuildinfo
+
+# Builds, generated types and local game data. `pnpm types` writes the types again.
+.cloudflare/
+.wrangler/
+dist/
+
+# Left behind when Vite stops halfway through reading its config
+vite.config.ts.timestamp-*
+
+# Local secrets; their example files are committed
+.env*
+!.env.example
+.dev.vars*
+!.dev.vars.example
+
+# Claude Code: agent worktrees and personal settings
+.claude/worktrees/
+.claude/settings.local.json
+
+# Editors and systems
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

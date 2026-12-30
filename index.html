@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Field Agents</title>
+    <link rel="stylesheet" href="/src/client/style.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="labels"></div>
+
+    <header id="hud" hidden>
+      <div class="chip"><b id="clock">21:00</b><span>leaves at 23:00</span></div>
+      <div class="chip"><b id="room">main hall</b><span id="crowd"></span></div>
+      <div class="chip" id="alibi"><b id="alibi-count"></b><span id="alibi-text"></span></div>
+    </header>
+
+    <section id="ear" hidden>
+      <ol id="log"></ol>
+      <button id="listen" disabled>Earpiece quiet</button>
+      <div id="signals"></div>
+    </section>
+
+    <section id="card" hidden>
+      <p id="card-name"></p>
+      <ul id="card-look"></ul>
+      <div class="actions">
+        <button id="watch">Watch <kbd>R</kbd></button>
+        <button id="tag">Tag <kbd>E</kbd></button>
+        <button id="mark">Mark <kbd>M</kbd></button>
+      </div>
+      <p id="card-hint"></p>
+    </section>
+
+    <section id="board" hidden><h2>Case board</h2><pre id="board-text"></pre></section>
+    <p id="toast" role="status"></p>
+
+    <main id="screen"></main>
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>
